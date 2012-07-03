@@ -89,8 +89,8 @@ trait Api {
     new AccountService().route :: 
     Nil
 
-  val svc: Route =&gt; ActorRef = 
-    route =&gt; actorSystem.actorOf(Props(new HttpService(route)))
+  val svc: Route => ActorRef = 
+    route => actorSystem.actorOf(Props(new HttpService(route)))
 
   val root = actorSystem.actorOf(Props(
     new RootService(svc(routes.head), routes.tail.map(svc(_)): _*)))
