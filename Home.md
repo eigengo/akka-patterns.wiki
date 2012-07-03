@@ -4,5 +4,8 @@ This is the collection of patterns of Akka code taken from large live projects. 
 
 * [Composing features](wiki/Composing)
 * [Configuration](wiki/Configuration)
+* [User Interface](wiki/UserInterface)
+* [Comparison with Spring Framework](wiki/Spring)
+* [Building and modularising](wiki/Building)
 
 Please contribute and share your expertise in the wikis and in code!
