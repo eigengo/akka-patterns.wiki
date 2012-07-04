@@ -2,4 +2,4 @@
 * [Configuration](Configuration)
 * [User Interface](UserInterface)
 * [Comparison with Spring Framework](Spring)
-* [Building and modularising](Building)
+* [Building and modularising](wiki/Building)
