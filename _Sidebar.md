@@ -1,5 +1,0 @@
-* [[Composing features]]
-* [[Configuration]]
-* [[User Interface]]
-* [[Comparison with Spring Framework]]
-* [[Building and modularising]]
