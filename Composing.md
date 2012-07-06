@@ -26,7 +26,7 @@ class IntegrationSpec extends Specification with SprayTest
 So, how do we go about assembling this beast; what are the <code>Core</code>, <code>Api</code> and <code>Web</code> components and how do they fit together to let us assemble a running application? The names of the traits hint at type of things the actors in those components will be dealing with:
 
 *	The *core* component contains actors that work independently of any API or user interface
-* The *api* component contains acrors that translate the [HTTP] requests and responses into objects that the *core* actors deal with
+* The *api* component contains actors that translate the [HTTP] requests and responses into objects that the *core* actors deal with
 * The *web* component exposes the *api* actors behind a HTTP[s] server
 
 Obviously, the components are traits, and we express functional dependencies between the traits using self-type annotations. Turning to code, we have:
@@ -36,7 +36,7 @@ trait Core {
   implicit val timeout = Timeout(30000)
 
   // code to create the hierarchy of "core" actors
-  // these are plain akka acrors
+  // these are plain akka actors
 }
 
 trait Api {
@@ -79,7 +79,7 @@ trait Core {
 
 }
 ```
-Onwards to the ``Api``. As I said earlier, this component wraps the underlying core acrors in code that transforms the requests into messages that the core actors can process and it transforms the messages the core actors may send as replies into API responses. 
+Onwards to the ``Api``. As I said earlier, this component wraps the underlying core actors in code that transforms the requests into messages that the core actors can process and it transforms the messages the core actors may send as replies into API responses. 
 ```scala
 trait Api {
   this: Core =>
