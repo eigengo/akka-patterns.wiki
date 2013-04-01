@@ -1,15 +1,13 @@
-The [akka-patterns](https://github.com/janm399/akka-patterns) project is a dumping ground for lessons learnt on a variety of Scala / Akka / Spray topics.
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
 
-At the end of 5 months working on real world (commercial) projects, that were originally based on the akka-patterns architecture, [Sam Halliday](http://www.linkedin.com/in/samhalliday) ([@fommil](https://github.com/fommil)) was asked to document the lessons learnt:
-
-* [Milestone: Lessons Learnt](https://github.com/janm399/akka-patterns/issues?milestone=1&state=closed)
-* [Pull Request: Lessons Learnt](https://github.com/janm399/akka-patterns/pull/31)
-
-
-This short document is a summary of the highlights from the pull request.
-
-Not everything made the cut, so super-keen readers are advised to read the commits or get in touch.
-
+- [Akka](#akka)
+- [Logging in Scala](#logging-in-scala)
+- [MongoDB with ScalaD](#mongodb-with-scalad)
+- [SBT for multi-module projects](#sbt-for-multi-module-projects)
+- [ConfigFactory and Settings](#configfactory-and-settings)
+- [Spray](#spray)
+- [Database Fixtures in Testing](#database-fixtures-in-testing)
+- [Testing and Performance](#testing-and-performance)
 
 ## Akka
 
