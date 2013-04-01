@@ -1,5 +1,1 @@
-* [[Composing features|Composing]]
-* [[Configuration|Configuration]]
-* [[User Interface|UserInterface]]
-* [[Comparison with Spring Framework|Spring]]
-* [[Building and modularising|Building]]
+* [[Akka|#akka]]
