@@ -43,7 +43,7 @@ It is necessary to use the Either, because it is not possible to propagate excep
 
 However, there are a couple of real PITAs here:
 
-* we have lost type safety and have to manually code our `mapTo`s to agree with actor messages. The only way to be sure we catch everything is with 100% code coverage. Messy.
+* we have lost type safety and have to manually code our `mapTo`s to agree with actor messages. The only way to be sure we catch everything is with 100% code coverage. Messy. Not to mention this little gotcha https://groups.google.com/d/msg/akka-user/P5NadnLjrh4/frPlweBGdi0J
 * `NotRegisteredUser` is now semantically just like a checked exception... which we all agree were a failed experiment in Java. We've brought them back, but we've done much **much** worse: all other exceptions are only detected when this `ask` times out and that can be confused with legitimate timeouts.
 
 Furthermore, we've now funnelled all our processing into Actors, which are by default single threaded. Now imagine we have a network of Actors in the background and there are a few in there which become bottlenecks across endpoints (e.g. a database actor).
