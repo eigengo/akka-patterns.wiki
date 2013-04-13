@@ -1,9 +1,9 @@
-The [akka-patterns](https://github.com/janm399/akka-patterns) project is a dumping ground for lessons learnt on a variety of Scala / Akka / Spray topics.
+The [akka-patterns](https://github.com/eigengo/akka-patterns) project is a dumping ground for lessons learnt on a variety of Scala / Akka / Spray topics.
 
 At the end of 5 months working on real world (commercial) projects, that were originally based on the akka-patterns architecture, [Sam Halliday](http://www.linkedin.com/in/samhalliday) ([@fommil](https://github.com/fommil)) was asked to document the lessons learnt:
 
-* [Milestone: Lessons Learnt](https://github.com/janm399/akka-patterns/issues?milestone=1&state=closed)
-* [Pull Request: Lessons Learnt](https://github.com/janm399/akka-patterns/pull/31)
+* [Milestone: Lessons Learnt](https://github.com/eigengo/akka-patterns/issues?milestone=1&state=closed)
+* [Pull Request: Lessons Learnt](https://github.com/eigengo/akka-patterns/pull/31)
 
 
 This short document is a summary of the highlights from the pull request.
@@ -52,8 +52,8 @@ We had a workaround to the first point, discussed on [akka-user](https://groups.
 
 We opened up our Actors to parallel processing of requests by allowing Akka to decide how many threads to associate to each Actor, as demonstrated here (this is called "routing" in Akka speak):
 
-* [application.conf](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L17)
-* [application.scala](https://github.com/janm399/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/core/application.scala)
+* [application.conf](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L17)
+* [application.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/core/application.scala)
 
 
 The general feeling in the team was that traditional services / controllers are more appropriate. Here the pattern looks like
@@ -113,13 +113,13 @@ Furthermore, in testing, in would appear that Specs2 (an otherwise pure library)
 
 We addressed these problems by writing a JUL backend for Akka's logging infrastructure ([contributed to Akka](https://github.com/akka/akka/pull/913)) with a corresponding "not in an Actor" logging trait [JavaLogging](https://github.com/akka/akka/blob/9e03659e647856bbf187dc1a73d2fd904a9a4b80/akka-contrib/src/main/scala/akka/contrib/jul/JulEventHandler.scala#L19). Enabling this "Scala Logging API" requires several fiddly things:
 
-* enabling the JUL backend for Akka in [application.conf](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L1) (first few lines).
-* providing a [logging.properties](https://github.com/janm399/akka-patterns/blob/master/server/logging.properties) and pointing the JVM at it (instructions included).
-* redirecting Specs2 to use a custom [StacktraceFilter](https://github.com/janm399/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L107).
+* enabling the JUL backend for Akka in [application.conf](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L1) (first few lines).
+* providing a [logging.properties](https://github.com/eigengo/akka-patterns/blob/master/server/logging.properties) and pointing the JVM at it (instructions included).
+* redirecting Specs2 to use a custom [StacktraceFilter](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L107).
 
 but it now means that there is a field named `log` available with the same API in any Scala class.
 
-In our test support module, we created [NoActorSpecs](https://github.com/janm399/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L27) (and ActorSpecs) as an alternative to plain-old `Specification`, setting up the correct logging.
+In our test support module, we created [NoActorSpecs](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L27) (and ActorSpecs) as an alternative to plain-old `Specification`, setting up the correct logging.
 
 
 
@@ -138,7 +138,7 @@ and if Akka used the JUL instead of `System.out` by default :-D
 
 ## MongoDB with ScalaD
 
-When we started our projects, the officially supported driver for MongoDB (a very fast NoSQL database), [Casbah](https://github.com/mongodb/casbah), didn't support Scala 2.10. So we were forced to write our own, and released it OSS: [ScalaD](https://github.com/janm399/scalad/).
+When we started our projects, the officially supported driver for MongoDB (a very fast NoSQL database), [Casbah](https://github.com/mongodb/casbah), didn't support Scala 2.10. So we were forced to write our own, and released it OSS: [ScalaD](https://github.com/eigengo/scalad/).
 
 Much of what we accomplished surpasses Casbah, so we've continued to use it.
 
@@ -148,17 +148,17 @@ The ScalaD API was originally designed to appeal to users of JPA, but with a str
 
 BTW, don't ever use MapReduce in MongoDB: it acquires a global lock on the database and is therefore infeasible to use in production environments.
 
-The best place to learn more is the [ScalaD](https://github.com/janm399/scalad/) project page.
+The best place to learn more is the [ScalaD](https://github.com/eigengo/scalad/) project page.
 
 For those who want a really nice way to set up MongoDB connections from Scala, have a look at our setup pattern across these files:
 
-* [resource access](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/configuration.scala)
-* [runtime configuration](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L76)
-* [link the config to the resource](https://github.com/janm399/akka-patterns/blob/master/server/main/src/main/scala/org/cakesolutions/akkapatterns/main/Main.scala#L19) using a one-liner [convenience](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/nosql.scala)
+* [resource access](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/configuration.scala)
+* [runtime configuration](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L76)
+* [link the config to the resource](https://github.com/eigengo/akka-patterns/blob/master/server/main/src/main/scala/org/cakesolutions/akkapatterns/main/Main.scala#L19) using a one-liner [convenience](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/nosql.scala)
 
 This pattern might make its way into ScalaD if there are enough requests.
 
-We'll discuss the [Settings](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala) object and [test support](https://github.com/janm399/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L75) (especially fixtures) below.
+We'll discuss the [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala) object and [test support](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L75) (especially fixtures) below.
 
 Oh, and please remember that your objects are to be persisted when designing domain objects ... it is possible to handle hierarchies (e.g. sealed traits) but you'll incur a lot of pain when it comes to writing unmarshallers. Prefer flat hierarchies to avoid all the usual ORM issues ... NoSQL has no advantage over SQL here, even though it persists OneToMany nested collections without creating additional tables.
 
@@ -172,7 +172,7 @@ We had a fairly epic commit log when we moved from Maven to SBT:
 "Showing 12 changed files with 125 additions and 1,107 deletions."
 ```
 
-The entire multi-module build configuration is stored in one folder: [project](https://github.com/janm399/akka-patterns/tree/master/server/project). The canonical reference for multi-module projects is typically Akka, but perhaps this build file (being simpler) will be of use to somebody.
+The entire multi-module build configuration is stored in one folder: [project](https://github.com/eigengo/akka-patterns/tree/master/server/project). The canonical reference for multi-module projects is typically Akka, but perhaps this build file (being simpler) will be of use to somebody.
 
 It took one day to convert our real projects the first time, which went down to 3 hours for the second project. I have personally spent 3 hours **lost** in Maven config files when something goes wrong, so converting is a no-brainer.
 
@@ -185,7 +185,7 @@ TypeSafe really nailed runtime configuration with [config](https://github.com/ty
 
 But it is a Java API and that means it can look a little ugly when used in Scala.
 
-Our approach is to have one file where we dump all our module-specific configuration and then expose a typesafe object which is super-clean to access as a global object: [Settings](https://github.com/janm399/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala).
+Our approach is to have one file where we dump all our module-specific configuration and then expose a typesafe object which is super-clean to access as a global object: [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala).
 
 This file is pretty much the rug that we dust everything under.
 
@@ -206,8 +206,8 @@ Mathias (author of Spray) was also a great help when it came to making API sugge
 
 Endpoints in Spray are very modular, the general pattern is demonstrated in:
 
-* [org.cakesolutions.akkapatterns.api (main)](https://github.com/janm399/akka-patterns/tree/master/server/api/src/main/scala/org/cakesolutions/akkapatterns/api)
-* [org.cakesolutions.akkapatterns.api (test)](https://github.com/janm399/akka-patterns/tree/master/server/api/src/test/scala/org/cakesolutions/akkapatterns/api)
+* [org.cakesolutions.akkapatterns.api (main)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/main/scala/org/cakesolutions/akkapatterns/api)
+* [org.cakesolutions.akkapatterns.api (test)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/test/scala/org/cakesolutions/akkapatterns/api)
 
 the code is fairly self-documenting. Basically, `boot.scala` sets up all the endpoints and pulls them together, `authentication.scala` provides an authentication backend for the endpoints, `services.scala` and `tracking.scala` provide error handling (with developer logging) and service logging to MongoDB (perfect for KPI reports)... everything else is a REST endpoint and can potentially be handed to an external developer to code against as the API definition.
 
@@ -216,14 +216,14 @@ The failure handling afforded by `services.scala` allows one to code to "the hap
 We aren't very big fans of the test API in Spray, so we wrote our own little layer that captured our usual test patterns, this is in the `support.scala` test file. Boilerplate killer, and worth looking at.
 
 
-We also used Spray Client for accessing third party services, this is coded up in [io.scala](https://github.com/janm399/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/io.scala) but I understand the API is going to undergo a large rewrite so (unless you need it right now), there isn't much point looking at it.
+We also used Spray Client for accessing third party services, this is coded up in [io.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/io.scala) but I understand the API is going to undergo a large rewrite so (unless you need it right now), there isn't much point looking at it.
 
 
 ## Database Fixtures in Testing
 
 Testing applications that depend on a database can be frustrating, because as much time needs to be dedicated to "fixtures" (i.e. the definition of the world state) as to the actual test itself.
 
-Hopefully our ScalaD pattern makes it easy for you to implement database fixtures. The specs2 pattern goes something like this (from [TestDataSpecs.scala](https://github.com/janm399/akka-patterns/blob/master/server/test/src/test/scala/org/cakesolutions/akkapatterns/TestDataSpecs.scala)):
+Hopefully our ScalaD pattern makes it easy for you to implement database fixtures. The specs2 pattern goes something like this (from [TestDataSpecs.scala](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/test/scala/org/cakesolutions/akkapatterns/TestDataSpecs.scala)):
 
 ```scala
     "customers fixture should attach" in new Fix("customers") {
@@ -235,7 +235,7 @@ Hopefully our ScalaD pattern makes it easy for you to implement database fixture
     }
 ```
 
-what happens here is that the `Fix` will wipe the test database and apply all the scripts contained in [customers.js](https://github.com/janm399/akka-patterns/blob/master/server/test/src/main/resources/org/cakesolutions/akkapatterns/testdata/customers.js). It takes a varargs, so you can mix and match fixture scripts.
+what happens here is that the `Fix` will wipe the test database and apply all the scripts contained in [customers.js](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/resources/org/cakesolutions/akkapatterns/testdata/customers.js). It takes a varargs, so you can mix and match fixture scripts.
 
 Unfortunately, the `Fix` has to be applied at the level of individual examples... it doesn't work for collections of examples.
 
@@ -247,5 +247,5 @@ Mixing in `CleanMongo` to the entire file will simply ensure that the database i
 Here are a few really good tools that might be news to some people, useful for testing and performance testing:
 
 * code coverage with [SCCT](http://mtkopone.github.com/scct/), although it is not great with multi-module projects and seems to spit all reports out at the top level at the time of writing
-* gatling, some more instructions to set this up are in our [gatling folder](https://github.com/janm399/akka-patterns/tree/master/server/provisioning/gatling)
+* gatling, some more instructions to set this up are in our [gatling folder](https://github.com/eigengo/akka-patterns/tree/master/server/provisioning/gatling)
 * when doing any kind of performance testing, make sure you CPU profile! Otherwise you're guessing. We discovered some real howlers by profiling. There is no excuse, reach for [VisualVM](http://visualvm.java.net)... which admittedly is severely limited when profiling remotely (why they didn't create a headless version that could run against a fixed PID and save to an XML snapshot, we'll never know... but is pretty much top priority feature in my world.)
