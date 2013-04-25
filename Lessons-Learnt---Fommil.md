@@ -115,11 +115,11 @@ We addressed these problems by writing a JUL backend for Akka's logging infrastr
 
 * enabling the JUL backend for Akka in [application.conf](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L1) (first few lines).
 * providing a [logging.properties](https://github.com/eigengo/akka-patterns/blob/master/server/logging.properties) and pointing the JVM at it (instructions included).
-* redirecting Specs2 to use a custom [StacktraceFilter](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L107).
+* redirecting Specs2 to use a custom [StacktraceFilter](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/eigengo/akkapatterns/specifications.scala#L107).
 
 but it now means that there is a field named `log` available with the same API in any Scala class.
 
-In our test support module, we created [NoActorSpecs](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L27) (and ActorSpecs) as an alternative to plain-old `Specification`, setting up the correct logging.
+In our test support module, we created [NoActorSpecs](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/eigengo/akkapatterns/specifications.scala#L27) (and ActorSpecs) as an alternative to plain-old `Specification`, setting up the correct logging.
 
 
 
@@ -152,13 +152,13 @@ The best place to learn more is the [ScalaD](https://github.com/eigengo/scalad/)
 
 For those who want a really nice way to set up MongoDB connections from Scala, have a look at our setup pattern across these files:
 
-* [resource access](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/configuration.scala)
+* [resource access](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/eigengo/akkapatterns/domain/configuration.scala)
 * [runtime configuration](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L76)
-* [link the config to the resource](https://github.com/eigengo/akka-patterns/blob/master/server/main/src/main/scala/org/cakesolutions/akkapatterns/main/Main.scala#L19) using a one-liner [convenience](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/nosql.scala)
+* [link the config to the resource](https://github.com/eigengo/akka-patterns/blob/master/server/main/src/main/scala/org/eigengo/akkapatterns/main/Main.scala#L19) using a one-liner [convenience](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/eigengo/akkapatterns/domain/nosql.scala)
 
 This pattern might make its way into ScalaD if there are enough requests.
 
-We'll discuss the [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala) object and [test support](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/cakesolutions/akkapatterns/specifications.scala#L75) (especially fixtures) below.
+We'll discuss the [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/eigengo/akkapatterns/domain/settings.scala) object and [test support](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/scala/org/eigengo/akkapatterns/specifications.scala#L75) (especially fixtures) below.
 
 Oh, and please remember that your objects are to be persisted when designing domain objects ... it is possible to handle hierarchies (e.g. sealed traits) but you'll incur a lot of pain when it comes to writing unmarshallers. Prefer flat hierarchies to avoid all the usual ORM issues ... NoSQL has no advantage over SQL here, even though it persists OneToMany nested collections without creating additional tables.
 
@@ -185,7 +185,7 @@ TypeSafe really nailed runtime configuration with [config](https://github.com/ty
 
 But it is a Java API and that means it can look a little ugly when used in Scala.
 
-Our approach is to have one file where we dump all our module-specific configuration and then expose a typesafe object which is super-clean to access as a global object: [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/cakesolutions/akkapatterns/domain/settings.scala).
+Our approach is to have one file where we dump all our module-specific configuration and then expose a typesafe object which is super-clean to access as a global object: [Settings](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/scala/org/eigengo/akkapatterns/domain/settings.scala).
 
 This file is pretty much the rug that we dust everything under.
 
@@ -206,8 +206,8 @@ Mathias (author of Spray) was also a great help when it came to making API sugge
 
 Endpoints in Spray are very modular, the general pattern is demonstrated in:
 
-* [org.cakesolutions.akkapatterns.api (main)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/main/scala/org/cakesolutions/akkapatterns/api)
-* [org.cakesolutions.akkapatterns.api (test)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/test/scala/org/cakesolutions/akkapatterns/api)
+* [org.eigengo.akkapatterns.api (main)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/main/scala/org/eigengo/akkapatterns/api)
+* [org.eigengo.akkapatterns.api (test)](https://github.com/eigengo/akka-patterns/tree/master/server/api/src/test/scala/org/eigengo/akkapatterns/api)
 
 the code is fairly self-documenting. Basically, `boot.scala` sets up all the endpoints and pulls them together, `authentication.scala` provides an authentication backend for the endpoints, `services.scala` and `tracking.scala` provide error handling (with developer logging) and service logging to MongoDB (perfect for KPI reports)... everything else is a REST endpoint and can potentially be handed to an external developer to code against as the API definition.
 
@@ -216,14 +216,14 @@ The failure handling afforded by `services.scala` allows one to code to "the hap
 We aren't very big fans of the test API in Spray, so we wrote our own little layer that captured our usual test patterns, this is in the `support.scala` test file. Boilerplate killer, and worth looking at.
 
 
-We also used Spray Client for accessing third party services, this is coded up in [io.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/io.scala) but I understand the API is going to undergo a large rewrite so (unless you need it right now), there isn't much point looking at it.
+We also used Spray Client for accessing third party services, this is coded up in [io.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/eigengo/akkapatterns/io.scala) but I understand the API is going to undergo a large rewrite so (unless you need it right now), there isn't much point looking at it.
 
 
 ## Database Fixtures in Testing
 
 Testing applications that depend on a database can be frustrating, because as much time needs to be dedicated to "fixtures" (i.e. the definition of the world state) as to the actual test itself.
 
-Hopefully our ScalaD pattern makes it easy for you to implement database fixtures. The specs2 pattern goes something like this (from [TestDataSpecs.scala](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/test/scala/org/cakesolutions/akkapatterns/TestDataSpecs.scala)):
+Hopefully our ScalaD pattern makes it easy for you to implement database fixtures. The specs2 pattern goes something like this (from [TestDataSpecs.scala](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/test/scala/org/eigengo/akkapatterns/TestDataSpecs.scala)):
 
 ```scala
     "customers fixture should attach" in new Fix("customers") {
@@ -235,7 +235,7 @@ Hopefully our ScalaD pattern makes it easy for you to implement database fixture
     }
 ```
 
-what happens here is that the `Fix` will wipe the test database and apply all the scripts contained in [customers.js](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/resources/org/cakesolutions/akkapatterns/testdata/customers.js). It takes a varargs, so you can mix and match fixture scripts.
+what happens here is that the `Fix` will wipe the test database and apply all the scripts contained in [customers.js](https://github.com/eigengo/akka-patterns/blob/master/server/test/src/main/resources/org/eigengo/akkapatterns/testdata/customers.js). It takes a varargs, so you can mix and match fixture scripts.
 
 Unfortunately, the `Fix` has to be applied at the level of individual examples... it doesn't work for collections of examples.
 
