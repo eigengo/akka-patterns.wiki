@@ -53,7 +53,7 @@ We had a workaround to the first point, discussed on [akka-user](https://groups.
 We opened up our Actors to parallel processing of requests by allowing Akka to decide how many threads to associate to each Actor, as demonstrated here (this is called "routing" in Akka speak):
 
 * [application.conf](https://github.com/eigengo/akka-patterns/blob/master/server/domain/src/main/resources/application.conf#L17)
-* [application.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/cakesolutions/akkapatterns/core/application.scala)
+* [application.scala](https://github.com/eigengo/akka-patterns/blob/master/server/core/src/main/scala/org/eigengo/akkapatterns/core/application.scala)
 
 
 The general feeling in the team was that traditional services / controllers are more appropriate. Here the pattern looks like
