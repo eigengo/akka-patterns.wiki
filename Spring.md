@@ -72,7 +72,7 @@ To actually “boot” a Spring Web application, we prepare the ``WEB-INF/web.xm
 Let’s take a look at how we would structure the same application in Scala and Akka; using Spray to build the RESTful API tier. We are going to keep on separating the tiers as we did in Spring application, except now our ``UserService`` is going to be the ``UserActor`` and its interface is going to be the set of messages it handles and the set of replies it handles. So, turning the interface ``UserService`` to the messages, we arrive at:
 
 ```scala
-case class Get(id: Long)
+case class GetUser(id: Long)
 case class Save(user: User)
 case class FindAll()
 ```
